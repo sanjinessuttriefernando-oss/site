@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UFC Zone - Galería</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lightbox CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/lightbox2@2.11.4/dist/css/lightbox.min.css" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+        }
+
+        /* Paleta de colores UFC: rojo, negro, grises */
+        :root {
+            --primary-dark: #8b0000;      /* Rojo oscuro */
+            --primary: #d32f2f;            /* Rojo UFC */
+            --primary-light: #ef5350;       /* Rojo claro */
+            --accent: #ffd700;              /* Dorado */
+            --accent-light: #ffe066;         /* Dorado claro */
+            --gray-dark: #1e1e1e;
+            --gray: #2a2a2a;
+        }
+
+        /* ========== NAVBAR SUPERIOR ========== */
+        .navbar-custom {
+            background: linear-gradient(135deg, #000000 0%, var(--primary-dark) 100%) !important;
+            box-shadow: 0 4px 20px rgba(139, 0, 0, 0.5);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: 1px;
+            font-size: 1.8rem;
+            color: white !important;
+        }
+        
+        .navbar-brand i {
+            color: var(--accent);
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .nav-link {
+            position: relative;
+            margin: 0 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: rgba(255,255,255,0.9) !important;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .nav-link.active {
+            font-weight: 700;
+            color: white !important;
+        }
+
+        /* ========== SECCIÓN DE VIDEO ========== */
+        .video-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(139,0,0,0.2) 100%);
+        }
+        
+        .video-container {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            border: 3px solid var(--accent);
+            transition: all 0.4s ease;
+        }
+        
+        .video-container:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 30px 60px -12px #8b0000;
+            border-color: var(--accent-light);
+        }
+        
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #000;
+        }
+        
+        .video-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, var(--primary-dark), #000);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--accent);
+            letter-spacing: 0.5px;
+        }
+        
+        .video-badge i {
+            margin-right: 10px;
+            color: var(--accent);
+            animation: pulse 2s infinite;
+        }
+        
+        .video-title {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .video-title h3 {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .video-title p {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        /* ========== SECCIÓN DE GALERÍA ========== */
+        .galeria-section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: 1rem;
+            position: relative;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px #000;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--primary), var(--accent), transparent);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: #bbb;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.8);
+            transition: all 0.4s ease;
+            margin-bottom: 25px;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 40px -10px var(--primary-dark);
+            border-color: var(--accent);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: all 0.6s ease;
+            display: block;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+            color: white;
+            padding: 25px 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-overlay h5 {
+            font-weight: 800;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+        
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: black;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            letter-spacing: 0.3px;
+        }
+        
+        .gallery-badge i {
+            margin-right: 5px;
+            color: black;
+        }
+
+        /* ========== FILTROS DE GALERÍA ========== */
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--accent);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), #000);
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        /* ========== BOTÓN VER MÁS ========== */
+        .btn-ver-mas {
+            background: linear-gradient(135deg, var(--primary-dark), #000);
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 16px 48px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            margin-top: 30px;
+            text-transform: uppercase;
+        }
+        
+        .btn-ver-mas:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--primary-dark);
+            background: linear-gradient(135deg, var(--primary), #000);
+            color: white;
+            border-color: white;
+        }
+        
+        .btn-ver-mas i {
+            margin-left: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-ver-mas:hover i {
+            transform: translateX(8px);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            position: relative;
+            overflow: hidden;
+            margin-top: 4rem;
+            color: #ccc;
+            border-top: 3px solid var(--accent);
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--primary), var(--accent-light), var(--accent));
+        }
+
+        .footer h4, .footer h5 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .footer a {
+            text-decoration: none;
+            color: #aaa;
+            transition: all 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: var(--accent) !important;
+            transform: translateX(5px);
+        }
+        
+        .footer .redes-sociales a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            margin-right: 12px;
+        }
+        
+        .footer .redes-sociales a:hover {
+            background: var(--accent);
+            color: black !important;
+            transform: translateY(-5px) scale(1.1);
+            border-color: transparent;
+        }
+        
+        .footer .input-group {
+            max-width: 300px;
+        }
+        
+        .footer .form-control {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,215,0,0.3);
+            color: white;
+        }
+        
+        .footer .form-control::placeholder {
+            color: #888;
+        }
+        
+        .footer .btn-outline-light {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        .footer .btn-outline-light:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: black;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .gallery-item img {
+                height: 220px;
+            }
+            
+            .video-badge {
+                font-size: 0.85rem;
+                padding: 8px 16px;
+            }
+            
+            .gallery-filters {
+                gap: 8px;
+            }
+            
+            .filter-btn {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            
+            .video-title h3 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVBAR SUPERIOR (con Galería activo) ==================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-shield-fill"></i> UFC ZONE
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#inicio">
+                            <i class="bi bi-house-door me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#peleadores">
+                            <i class="bi bi-people-fill me-1"></i>Peleadores
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#eventos">
+                            <i class="bi bi-trophy me-1"></i>Eventos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#tienda">
+                            <i class="bi bi-bag me-1"></i>Tienda
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="galeria.html">
+                            <i class="bi bi-images me-1"></i>Galería
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contacto">
+                            <i class="bi bi-envelope me-1"></i>Contacto
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== SECCIÓN DE VIDEO ==================== -->
+    <section id="video" class="video-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>UFC 300: El espectáculo</h2>
+                <p>Revive los mejores momentos de la historia de UFC</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="video-container">
+                        <div class="video-badge">
+                            <i class="bi bi-camera-reels"></i> HIGHLIGHTS 2025
+                        </div>
+                        <video controls autoplay muted loop poster="https://images.pexels.com/photos/61135/pexels-photo-61135.jpeg?auto=compress&cs=tinysrgb&w=1600">
+                            <source src="ufcmomentos.mp4" type="video/mp4">
+                            Tu navegador no soporta el elemento de video.
+                        </video>
+                    </div>
+                    <div class="video-title">
+                        <h3>UFC 300: La leyenda continúa</h3>
+                        <p><i class="bi bi-dash-lg"></i> Knockouts · Sumisiones · Glorias <i class="bi bi-dash-lg"></i></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN DE GALERÍA ==================== -->
+    <section id="galeria" class="galeria-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Leyendas del Octágono</h2>
+                <p>Los peleadores que marcaron época en la UFC</p>
+            </div>
+            
+            <!-- Filtros de galería -->
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="leyendas">Leyendas</button>
+                <button class="filter-btn" data-filter="campeones">Campeones</button>
+                <button class="filter-btn" data-filter="jovenes">Promesas</button>
+                <button class="filter-btn" data-filter="momentos">Momentos</button>
+            </div>
+            
+            <!-- Grid de imágenes -->
+            <div class="row g-4" id="gallery-grid">
+                <!-- Leyenda 1: Anderson Silva -->
+                <div class="col-lg-4 col-md-6 gallery-item leyendas">
+                    <a href="https://a.espncdn.com/combiner/i?img=/i/headshots/mma/players/full/2335638.png&w=618&h=446" data-lightbox="gallery" data-title="Anderson Silva - El Spider, leyenda del peso medio">
+                        <img src="https://wallpapers.com/images/hd/anderson-silva-ufc-holding-belt-cuetermglgzgu9ga.jpg" alt="Anderson Silva UFC" loading="lazy">
+                        <span class="gallery-badge"><i class="bi bi-trophy"></i> LEYENDA</span>
+                        <div class="gallery-overlay">
+                            <h5>Anderson Silva</h5>
+                            <p>Récord de 16 victorias consecutivas · 2006-2013</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Campeón 1: Jon Jones -->
+                <div class="col-lg-4 col-md-6 gallery-item campeones">
+                    <a href="https://a.espncdn.com/combiner/i?img=/i/headshots/mma/players/full/2335639.png&w=618&h=446" data-lightbox="gallery" data-title="Jon Jones - Campeón de peso semipesado">
+                        <img src="https://a.espncdn.com/combiner/i?img=/i/headshots/mma/players/full/2335639.png&w=350&h=254" alt="Jon Jones UFC" loading="lazy">
+                        <span class="gallery-badge"><i class="bi bi-trophy"></i> LEYENDA</span>
+                        <div class="gallery-overlay">
+                            <h5>Jon 'Bones' Jones</h5>
+                            <p>Campeón más joven en la historia de UFC</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Leyenda 2: Georges St-Pierre -->
+                <div class="col-lg-4 col-md-6 gallery-item leyendas">
+                    <a href="https://a.espncdn.com/combiner/i?img=/i/headshots/mma/players/full/2335605.png&w=618&h=446" data-lightbox="gallery" data-title="Georges St-Pierre - El mejor welter de la historia">
+                        <img src="https://cdn.platinumlist.net/upload/artist/georges_st_pierre_2431-orig1711710954.jpeg" alt="Georges St-Pierre UFC" loading="lazy">
+                        <span class="gallery-badge"><i class="bi bi-trophy"></i> LEYENDA</span>
+                        <div class="gallery-overlay">
+                            <h5>Georges St-Pierre</h5>
+                            <p>Campeón en dos divisiones · 26-2</p>
+                        </div>
+                    </a>
+                </div>
+                <!-- Grid de imágenes -->
+                <div class="row g-4" id="gallery-grid">
+                <!-- Campeón 2: Ilia Topuria -->
+                <div class="col-lg-4 col-md-6 gallery-item campeones">
+                    <a href="https://a.espncdn.com/combiner/i?img=/i/headshots/mma/players/full/3023736.png&w=618&h=446" data-lightbox="gallery" data-title="Ilia topuria - El Matador">
+                        <img src="https://objetos-xlk.estaticos-marca.com/uploads/2025/06/21/6856efca2ff47.jpeg" alt="Ilia Topuria UFC" loading="lazy">
+                        <span class="gallery-badge"><i class="bi bi-shield"></i> CAMPEÓN</span>
+                        <div class="gallery-overlay">
+                            <h5>Ilia Topuria</h5>
+                            <p>Récord perfecto: 17-0</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Promesa 1: Islam Makhachev -->
+                <div class="col-lg-4 col-md-6 gallery-item jovenes">
+                    <a href="https://a.espncdn.com/combiner/i?img=/i/headshots/mma/players/full/3166021.png&w=618&h=446" data-lightbox="gallery" data-title="Islam Makhachev - Actual campeón ligero">
+                        <img src="https://titanchannel.com/wp-content/uploads/2024/12/Islam-Makhachev-1.jpg" alt="Islam Makhachev UFC" loading="lazy">
+                        <span class="gallery-badge"><i class="bi bi-star"></i> PROMESA</span>
+                        <div class="gallery-overlay">
+                            <h5>Islam Makhachev</h5>
+                            <p>Heredero de Khabib · 25-1</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Momento histórico 1: UFC 217 (usamos imagen representativa) -->
+                <div class="col-lg-4 col-md-6 gallery-item momentos">
+                    <a href="https://dmxg5wxfqgb4u.cloudfront.net/styles/athlete_bio_full_body/s3/2023-11/ISLAM%20MAKHACHEV_BELT_03.png?itok=ulf6os_Q" data-lightbox="gallery" data-title="UFC 217: Bisping vs ST-Pierre">
+                        <img src="https://insidepulse.com/wp-content/uploads/2019/02/UFC-217-bisping-vs-GSP-2018.jpg" alt="UFC 229" loading="lazy">
+                        <span class="gallery-badge"><i class="bi bi-clock-history"></i> MOMENTO</span>
+                        <div class="gallery-overlay">
+                            <h5>UFC 217: Bisping vs ST-Pierre</h5>
+                            <p>La pelea más vista de la historia</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Botón ver más -->
+            <div class="text-center">
+                <button class="btn-ver-mas" onclick="alert('Próximamente más imágenes')">
+                    Ver más peleadores <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container py-5">
+            <div class="row gy-4">
+                <div class="col-md-4">
+                    <h4><i class="bi bi-shield-fill me-2"></i>UFC ZONE</h4>
+                    <p>Tu sitio de confianza para todo lo relacionado con la mejor liga de MMA del mundo. Noticias, peleadores, eventos y más.</p>
+                    <div class="redes-sociales">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Enlaces</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html#inicio" class="text-white-50 text-decoration-none">Inicio</a></li>
+                        <li><a href="index.html#peleadores" class="text-white-50 text-decoration-none">Peleadores</a></li>
+                        <li><a href="index.html#eventos" class="text-white-50 text-decoration-none">Eventos</a></li>
+                        <li><a href="index.html#tienda" class="text-white-50 text-decoration-none">Tienda</a></li>
+                        <li><a href="galeria.html" class="text-white-50 text-decoration-none">Galería</a></li>
+                        <li><a href="index.html#contacto" class="text-white-50 text-decoration-none">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Atención al cliente</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li><i class="bi bi-whatsapp me-2"></i>+1 (702) 555-1234</li>
+                        <li><i class="bi bi-envelope me-2"></i>store@ufczone.com</li>
+                        <li><i class="bi bi-geo-alt me-2"></i>Las Vegas, NV, USA</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Boletín UFC</h5>
+                    <div class="input-group">
+                        <input type="email" class="form-control form-control-sm bg-dark text-white border-white" placeholder="tu@email.com">
+                        <button class="btn btn-outline-light btn-sm" type="button">Suscribir</button>
+                    </div>
+                    <small class="d-block mt-2 text-white-50">Entérate de nuevos eventos y ofertas</small>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4">
+            <div class="text-center text-white-50">
+                © 2026 UFC Zone · Todos los derechos reservados
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightbox2@2.11.4/dist/js/lightbox.min.js"></script>
+    <script>
+        // Configuración de Lightbox
+        lightbox.option({
+            'resizeDuration': 300,
+            'wrapAround': true,
+            'albumLabel': 'Imagen %1 de %2',
+            'fadeDuration': 300,
+            'imageFadeDuration': 300
+        });
+
+        // Filtros de galería
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const filterValue = this.getAttribute('data-filter');
+
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all') {
+                            item.style.display = 'block';
+                        } else {
+                            if (item.classList.contains(filterValue)) {
+                                item.style.display = 'block';
+                            } else {
+                                item.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
